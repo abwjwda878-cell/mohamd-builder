@@ -3,7 +3,6 @@ package com.local.voicechatbag;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
-import android.os.HandlerThread;
 import java.util.function.Consumer;
 
 final class FirebaseSync {
