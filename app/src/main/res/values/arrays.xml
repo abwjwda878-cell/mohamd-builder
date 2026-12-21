@@ -1,5 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string-array name="target_packages">
-        <item>com.zhiliaoapp.musically</item>
+    <string-array name="xposed_scope">
+        <item>com.voicechat.live.group</item>
     </string-array>
 </resources>
