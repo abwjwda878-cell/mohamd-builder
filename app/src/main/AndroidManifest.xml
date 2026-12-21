@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <application
         android:label="VoiceChat Bag Local"
@@ -20,7 +23,7 @@
         <meta-data android:name="xposedmodule" android:value="true" />
         <meta-data android:name="xposedsharedprefs" android:value="true" />
         <meta-data android:name="xposeddescription"
-            android:value="جمع الصناديق والهدايا لتطبيق com.voicechat.live.group على الهاتف فقط بدون سيرفر خارجي" />
+            android:value="جمع صناديق الحظ والهدايا لتطبيق com.voicechat.live.group على الهاتف فقط بدون سيرفر خارجي" />
         <meta-data android:name="xposedminversion" android:value="82" />
         <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
     </application>
