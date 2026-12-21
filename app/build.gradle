@@ -2,15 +2,13 @@ plugins {
     id 'com.android.application'
 }
 
-admob = false
-
 android {
     namespace 'com.local.voicechatbag'
     compileSdk 34
 
     defaultConfig {
         applicationId 'com.local.voicechatbag'
-        minSdk 26
+        minSdk 24
         targetSdk 34
         versionCode 1
         versionName '1.0-local'
