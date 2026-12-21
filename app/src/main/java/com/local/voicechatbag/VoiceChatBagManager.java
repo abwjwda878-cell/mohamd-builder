@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -15,7 +16,6 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
-import java.lang.reflect.Field;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -35,7 +35,7 @@ public final class VoiceChatBagManager implements IXposedHookLoadPackage {
     private static final String PREFS = "voicechat_bag_local";
     private static final String KEY_ENABLED = "assist";
 
-    private static final String MAIN_ACTIVITY = "com.audio.ui.AudioGoLiveActivity";
+    private static final String MAIN_ACTIVITY = "com.audio.ui.features.main.ui.MainActivity";
     private static final String ROOM_ACTIVITY = "com.audio.ui.audioroom.AudioRoomActivity";
 
     private static final String TEXT_ON = "الجمع شغّال • VoiceChat";
@@ -97,7 +97,14 @@ public final class VoiceChatBagManager implements IXposedHookLoadPackage {
                         @Override
                         public void onAutoRestart(boolean value) {}
                     },
-                    () -> enabled());
+                    new FirebaseSync.StateProvider() {
+                        @Override
+                        public boolean enabled() { return enabled(); }
+                        @Override
+                        public String stage() { return background == null ? "idle" : background.status(); }
+                        @Override
+                        public long cooldownUntil() { return 0L; }
+                    });
             sync.start();
         } catch (Throwable t) {
             failure("firebase_sync", t);
