@@ -3,8 +3,6 @@ package com.local.voicechatbag;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
-import android.os.SystemClock;
-
 import java.util.function.Consumer;
 
 final class BackgroundCollector {
@@ -26,19 +24,8 @@ final class BackgroundCollector {
         log.accept("collector_enabled=" + value);
     }
 
-    boolean isEnabled() {
-        return enabled;
-    }
-
-    boolean isHalted() {
-        return false;
-    }
-
-    String status() {
-        return enabled ? "عم يراقب" : "مطفي";
-    }
-
-    void reinitialize(String reason) {
-        log.accept("reinit reason=" + reason);
-    }
+    boolean isEnabled() { return enabled; }
+    boolean isHalted() { return false; }
+    String status() { return enabled ? "عم يراقب" : "مطفي"; }
+    void reinitialize(String reason) { log.accept("reinit reason=" + reason); }
 }
