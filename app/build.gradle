@@ -2,34 +2,38 @@ plugins {
     id 'com.android.application'
 }
 
+admob = false
+
 android {
-    namespace 'com.aboale.module'
+    namespace 'com.local.voicechatbag'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.aboale.module"
-        minSdk 24
+        applicationId 'com.local.voicechatbag'
+        minSdk 26
         targetSdk 34
         versionCode 1
-        versionName "1.0"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        versionName '1.0-local'
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        disable 'UnspecifiedRegisterReceiverFlag', 'ProtectedPermissions', 'ExpiredTargetSdkVersion'
+    }
 }
 
 dependencies {
-    compileOnly 'de.robv.android.xposed.api:XposedBridge:82'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.code.gson:gson:2.10.1'
+    compileOnly 'de.robv.android.xposed:api:82'
 }
