@@ -10,21 +10,24 @@ android {
         applicationId 'com.local.rexabag'
         minSdk 26
         targetSdk 34
-        versionCode 100
-        versionName '1.0.0-wepartty'
+        versionCode 16
+        versionName '1.8.7-local'
     }
 
     buildTypes {
         release {
+            // لا تشفّر الأسماء: LSPosed لازم يلاقي كلاس الدخول باسمه
             minifyEnabled false
         }
     }
 
+    // Gradle JDK 17 (أو أحدث): مطلوب لـ AGP 8.5.x
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    // Lint ما لازم يوقف البناء: الموديول بيشتغل جوا تطبيق تاني (LSPosed) مو كتطبيق مستقل
     lint {
         abortOnError false
         checkReleaseBuilds false
@@ -33,5 +36,6 @@ android {
 }
 
 dependencies {
+    // compileOnly: الـ API بيجي من LSPosed وقت التشغيل، ما لازم ينضم للـ APK
     compileOnly 'de.robv.android.xposed:api:82'
 }
