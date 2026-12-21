@@ -3,7 +3,6 @@ package com.local.voicechatbag;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
@@ -29,7 +28,7 @@ final class BackgroundHost {
     private final Handler main;
     private final BooleanSupplier inRoom;
     private final Consumer<String> log;
-    
+
     private PowerManager.WakeLock lock;
     private Service service;
     private boolean wanted;
