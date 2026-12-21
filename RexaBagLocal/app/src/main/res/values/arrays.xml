@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="xposed_scope">
-        <item>com.adealink.wepartty</item>
+        <item>com.rifstar.ars</item>
+        <item>com.rifstar.apk</item>
+        <item>com.rifstar.app</item>
+        <item>com.rifstar.api</item>
+        <item>com.rifstar.aps</item>
+        <item>com.rifstar.apq</item>
+        <item>com.rifstar.apj</item>
+        <item>com.rifstar.aph</item>
+        <item>com.rifstar.apz</item>
+        <item>com.rifstar.apr</item>
     </string-array>
 </resources>
